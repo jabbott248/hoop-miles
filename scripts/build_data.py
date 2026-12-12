@@ -5,7 +5,8 @@ Downloads every 2025-26 regular-season game from ESPN's public scoreboard API
 and airport coordinates from OurAirports (public domain), then writes four
 tables to public/data/:
 
-  teams.csv     30 teams with conference, division, and home airport
+  teams.csv     30 teams with conference, division, home arena and airport,
+                colors, and logo URLs (logos are hotlinked from ESPN, not stored)
   venues.csv    every arena a game was played in, and the airport serving it
   airports.csv  coordinates for each airport used
   games.csv     every completed game: date, teams, score, venue
@@ -94,10 +95,10 @@ def team_code(espn_abbr: str) -> str:
     return TEAM_CODES.get(espn_abbr, espn_abbr)
 
 
-def load_games() -> tuple[list[dict], dict[str, str], dict[str, tuple[str, str]]]:
-    """Return completed games, team names, and venue cities from ESPN."""
+def load_games() -> tuple[list[dict], dict[str, dict], dict[str, tuple[str, str]]]:
+    """Return completed games, team details, and venue cities from ESPN."""
     nba_teams = {t for conf in DIVISIONS.values() for div in conf.values() for t in div}
-    games, names, venues = [], {}, {}
+    games, team_info, venues = [], {}, {}
     day = SEASON_START
     while day <= SEASON_END:
         stamp = day.strftime("%Y%m%d")
@@ -112,7 +113,14 @@ def load_games() -> tuple[list[dict], dict[str, str], dict[str, tuple[str, str]]
             if home not in nba_teams or away not in nba_teams:  # All-Star games
                 continue
             for c in comp["competitors"]:
-                names[team_code(c["team"]["abbreviation"])] = c["team"]["displayName"]
+                t = c["team"]
+                team_info[team_code(t["abbreviation"])] = {
+                    "name": t["displayName"],
+                    "short_name": t["shortDisplayName"],
+                    "color": "#" + t["color"],
+                    "logo": t["logo"],
+                    "logo_dark": t["logoDark"],
+                }
             venue = comp["venue"]["fullName"]
             venues[venue] = (comp["venue"]["address"]["city"], comp["venue"]["address"].get("state") or "")
             games.append({
@@ -126,7 +134,7 @@ def load_games() -> tuple[list[dict], dict[str, str], dict[str, tuple[str, str]]
                 "note": "; ".join(n.get("headline", "") for n in comp.get("notes", [])),
             })
         day += dt.timedelta(days=1)
-    return games, names, venues
+    return games, team_info, venues
 
 
 def load_airports(codes: set[str]) -> list[dict]:
@@ -158,26 +166,32 @@ def write_csv(name: str, rows: list[dict]) -> None:
 
 
 def main() -> None:
-    games, names, venues = load_games()
+    games, team_info, venues = load_games()
 
     unmapped = {city for city, _ in venues.values()} - CITY_AIRPORTS.keys()
     if unmapped:
         raise SystemExit(f"Add an airport for these cities: {sorted(unmapped)}")
 
-    # Home airport = the airport of the arena each team hosted most games in.
+    # Home arena = the arena each team hosted the most games in. Games a team
+    # hosted anywhere else (Mexico City, Berlin, Austin...) count as neutral sites.
     home_counts: dict[str, dict[str, int]] = {}
     for g in games:
-        airport = CITY_AIRPORTS[venues[g["venue"]][0]]
-        home_counts.setdefault(g["home_team"], {}).setdefault(airport, 0)
-        home_counts[g["home_team"]][airport] += 1
+        home_counts.setdefault(g["home_team"], {}).setdefault(g["venue"], 0)
+        home_counts[g["home_team"]][g["venue"]] += 1
+    home_venue = {team: max(counts, key=counts.get) for team, counts in home_counts.items()}
 
     teams = [
         {
             "team": team,
-            "name": names[team],
+            "name": team_info[team]["name"],
+            "short_name": team_info[team]["short_name"],
             "conference": conf,
             "division": div,
-            "home_airport": max(home_counts[team], key=home_counts[team].get),
+            "home_venue": home_venue[team],
+            "home_airport": CITY_AIRPORTS[venues[home_venue[team]][0]],
+            "color": team_info[team]["color"],
+            "logo": team_info[team]["logo"],
+            "logo_dark": team_info[team]["logo_dark"],
         }
         for conf, divs in DIVISIONS.items()
         for div, members in divs.items()

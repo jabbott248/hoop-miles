@@ -1,31 +1,31 @@
-team,name,conference,division,home_airport
-BOS,Boston Celtics,East,Atlantic,BOS
-BKN,Brooklyn Nets,East,Atlantic,LGA
-NYK,New York Knicks,East,Atlantic,LGA
-PHI,Philadelphia 76ers,East,Atlantic,PHL
-TOR,Toronto Raptors,East,Atlantic,YYZ
-CHI,Chicago Bulls,East,Central,ORD
-CLE,Cleveland Cavaliers,East,Central,CLE
-DET,Detroit Pistons,East,Central,DTW
-IND,Indiana Pacers,East,Central,IND
-MIL,Milwaukee Bucks,East,Central,MKE
-ATL,Atlanta Hawks,East,Southeast,ATL
-CHA,Charlotte Hornets,East,Southeast,CLT
-MIA,Miami Heat,East,Southeast,MIA
-ORL,Orlando Magic,East,Southeast,MCO
-WAS,Washington Wizards,East,Southeast,DCA
-DEN,Denver Nuggets,West,Northwest,DEN
-MIN,Minnesota Timberwolves,West,Northwest,MSP
-OKC,Oklahoma City Thunder,West,Northwest,OKC
-POR,Portland Trail Blazers,West,Northwest,PDX
-UTA,Utah Jazz,West,Northwest,SLC
-GSW,Golden State Warriors,West,Pacific,SFO
-LAC,LA Clippers,West,Pacific,LAX
-LAL,Los Angeles Lakers,West,Pacific,LAX
-PHX,Phoenix Suns,West,Pacific,PHX
-SAC,Sacramento Kings,West,Pacific,SMF
-DAL,Dallas Mavericks,West,Southwest,DFW
-HOU,Houston Rockets,West,Southwest,IAH
-MEM,Memphis Grizzlies,West,Southwest,MEM
-NOP,New Orleans Pelicans,West,Southwest,MSY
-SAS,San Antonio Spurs,West,Southwest,SAT
+team,name,short_name,conference,division,home_venue,home_airport,color,logo,logo_dark
+BOS,Boston Celtics,Celtics,East,Atlantic,TD Garden,BOS,#008348,https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png,https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/bos.png
+BKN,Brooklyn Nets,Nets,East,Atlantic,Barclays Center,LGA,#000000,https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png,https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/bkn.png
+NYK,New York Knicks,Knicks,East,Atlantic,Madison Square Garden,LGA,#1d428a,https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png,https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/ny.png
+PHI,Philadelphia 76ers,76ers,East,Atlantic,Xfinity Mobile Arena,PHL,#1d428a,https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png,https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/phi.png
+TOR,Toronto Raptors,Raptors,East,Atlantic,Scotiabank Arena,YYZ,#d91244,https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png,https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/tor.png
+CHI,Chicago Bulls,Bulls,East,Central,United Center,ORD,#ce1141,https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png,https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/chi.png
+CLE,Cleveland Cavaliers,Cavaliers,East,Central,Rocket Arena,CLE,#860038,https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png,https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/cle.png
+DET,Detroit Pistons,Pistons,East,Central,Little Caesars Arena,DTW,#1d428a,https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png,https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/det.png
+IND,Indiana Pacers,Pacers,East,Central,Gainbridge Fieldhouse,IND,#0c2340,https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png,https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/ind.png
+MIL,Milwaukee Bucks,Bucks,East,Central,Fiserv Forum,MKE,#00471b,https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png,https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/mil.png
+ATL,Atlanta Hawks,Hawks,East,Southeast,State Farm Arena,ATL,#c8102e,https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png,https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/atl.png
+CHA,Charlotte Hornets,Hornets,East,Southeast,Spectrum Center,CLT,#008ca8,https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png,https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/cha.png
+MIA,Miami Heat,Heat,East,Southeast,Kaseya Center,MIA,#98002e,https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png,https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/mia.png
+ORL,Orlando Magic,Magic,East,Southeast,Kia Center,MCO,#0150b5,https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png,https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/orl.png
+WAS,Washington Wizards,Wizards,East,Southeast,Capital One Arena,DCA,#e31837,https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png,https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/wsh.png
+DEN,Denver Nuggets,Nuggets,West,Northwest,Ball Arena,DEN,#0e2240,https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png,https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/den.png
+MIN,Minnesota Timberwolves,Timberwolves,West,Northwest,Target Center,MSP,#266092,https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png,https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/min.png
+OKC,Oklahoma City Thunder,Thunder,West,Northwest,Paycom Center,OKC,#007ac1,https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png,https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/okc.png
+POR,Portland Trail Blazers,Trail Blazers,West,Northwest,Moda Center,PDX,#e03a3e,https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png,https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/por.png
+UTA,Utah Jazz,Jazz,West,Northwest,Delta Center,SLC,#4e008e,https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png,https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/utah.png
+GSW,Golden State Warriors,Warriors,West,Pacific,Chase Center,SFO,#fdb927,https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png,https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/gs.png
+LAC,LA Clippers,Clippers,West,Pacific,Intuit Dome,LAX,#12173f,https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png,https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/lac.png
+LAL,Los Angeles Lakers,Lakers,West,Pacific,crypto.com Arena,LAX,#552583,https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png,https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/lal.png
+PHX,Phoenix Suns,Suns,West,Pacific,Mortgage Matchup Center,PHX,#29127a,https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png,https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/phx.png
+SAC,Sacramento Kings,Kings,West,Pacific,Golden 1 Center,SMF,#5a2d81,https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png,https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/sac.png
+DAL,Dallas Mavericks,Mavericks,West,Southwest,American Airlines Center,DFW,#0064b1,https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png,https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/dal.png
+HOU,Houston Rockets,Rockets,West,Southwest,Toyota Center (Houston),IAH,#ce1141,https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png,https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/hou.png
+MEM,Memphis Grizzlies,Grizzlies,West,Southwest,FedExForum,MEM,#5d76a9,https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png,https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/mem.png
+NOP,New Orleans Pelicans,Pelicans,West,Southwest,Smoothie King Center,MSY,#0a2240,https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png,https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/no.png
+SAS,San Antonio Spurs,Spurs,West,Southwest,Frost Bank Center,SAT,#000000,https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png,https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/sa.png

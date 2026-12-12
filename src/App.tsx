@@ -1,169 +1,60 @@
 import { useEffect, useState } from 'react'
+import { Leaderboard } from './components/Leaderboard'
+import { SqlPanel } from './components/SqlPanel'
+import { SwapDialog } from './components/SwapDialog'
+import { TeamFlights } from './components/TeamFlights'
+import { TeamLogo } from './components/TeamLogo'
 import { query } from './db'
+import { fmt, fmtChange } from './format'
+import resetSql from './sql/reset.sql?raw'
 import schemaSql from './sql/schema.sql?raw'
+import swapSql from './sql/swap.sql?raw'
 import teamSummarySql from './sql/team_summary.sql?raw'
-import teamFlightsSql from './sql/team_flights.sql?raw'
+import type { Swap, TeamSummary } from './types'
 import './App.css'
-
-type TeamSummary = {
-  rank: number
-  team: string
-  name: string
-  conference: string
-  division: string
-  miles: number
-  flights: number
-  longest_flight: number
-  back_to_backs: number
-  back_to_backs_with_flight: number
-}
-
-type Flight = {
-  flight_date: string
-  origin: string
-  origin_city: string
-  destination: string
-  destination_city: string
-  miles: number
-  season_miles: number
-  next_game: string
-}
-
-const fmt = (n: number) => n.toLocaleString('en-US')
-
-function formatDate(iso: string) {
-  const [y, m, d] = iso.split('-').map(Number)
-  return new Date(y, m - 1, d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
-}
-
-function SqlPanel({ title, sql }: { title: string; sql: string }) {
-  return (
-    <details className="sql">
-      <summary>{title}</summary>
-      <pre>
-        <code>{sql.trim()}</code>
-      </pre>
-    </details>
-  )
-}
-
-function Leaderboard({
-  rows,
-  selected,
-  onSelect,
-}: {
-  rows: TeamSummary[]
-  selected: string | null
-  onSelect: (team: string) => void
-}) {
-  return (
-    <div className="table-wrap">
-      <table className="leaderboard">
-        <thead>
-          <tr>
-            <th className="num">#</th>
-            <th>Team</th>
-            <th>Division</th>
-            <th className="num">Miles</th>
-            <th className="num">Flights</th>
-            <th className="num">Longest flight</th>
-            <th className="num" title="Games on consecutive nights">Back-to-backs</th>
-            <th className="num" title="Back-to-backs with a flight between the two games">…with a flight</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr
-              key={r.team}
-              className={r.team === selected ? 'selected' : undefined}
-              onClick={() => onSelect(r.team)}
-            >
-              <td className="num">{r.rank}</td>
-              <td>
-                <button type="button" className="team-link" onClick={() => onSelect(r.team)}>
-                  {r.name}
-                </button>
-              </td>
-              <td>
-                {r.conference} · {r.division}
-              </td>
-              <td className="num strong">{fmt(r.miles)}</td>
-              <td className="num">{r.flights}</td>
-              <td className="num">{fmt(r.longest_flight)} mi</td>
-              <td className="num">{r.back_to_backs}</td>
-              <td className="num">{r.back_to_backs_with_flight}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  )
-}
-
-function TeamFlights({ team, name }: { team: string; name: string }) {
-  const [flights, setFlights] = useState<Flight[] | null>(null)
-  const [error, setError] = useState<string | null>(null)
-
-  useEffect(() => {
-    let cancelled = false
-    query<Flight>(teamFlightsSql, team)
-      .then((rows) => !cancelled && setFlights(rows))
-      .catch((err: unknown) => !cancelled && setError(String(err)))
-    return () => {
-      cancelled = true
-    }
-  }, [team])
-
-  if (error) return <p className="status">Could not load flights: {error}</p>
-  if (!flights) return <p className="status">Loading {name} flights…</p>
-
-  return (
-    <section>
-      <h2>{name}: every flight of the season</h2>
-      <div className="table-wrap">
-        <table className="flights">
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>From</th>
-              <th>To</th>
-              <th>Next game</th>
-              <th className="num">Miles</th>
-              <th className="num">Season total</th>
-            </tr>
-          </thead>
-          <tbody>
-            {flights.map((f) => (
-              <tr key={`${f.flight_date}-${f.destination}`}>
-                <td>{formatDate(f.flight_date)}</td>
-                <td title={f.origin_city}>{f.origin}</td>
-                <td title={f.destination_city}>{f.destination}</td>
-                <td>{f.next_game}</td>
-                <td className="num">{fmt(f.miles)}</td>
-                <td className="num">{fmt(f.season_miles)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <SqlPanel title="View the SQL for this table" sql={teamFlightsSql} />
-    </section>
-  )
-}
 
 function App() {
   const [summary, setSummary] = useState<TeamSummary[] | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [selected, setSelected] = useState<string | null>(null)
+  const [swaps, setSwaps] = useState<Swap[]>([])
+  const [swapOpen, setSwapOpen] = useState(false)
+  const [busy, setBusy] = useState(false)
+  // Bumped after every swap or reset so each table re-runs its query.
+  const [version, setVersion] = useState(0)
 
   useEffect(() => {
     query<TeamSummary>(teamSummarySql)
       .then(setSummary)
       .catch((err: unknown) => setError(String(err)))
-  }, [])
+  }, [version])
 
-  const selectedTeam = summary?.find((r) => r.team === selected)
+  async function changeLeague(sql: string, params: string[], nextSwaps: Swap[]) {
+    setBusy(true)
+    try {
+      await query(sql, ...params)
+      setSwaps(nextSwaps)
+      setVersion((v) => v + 1)
+    } catch (err) {
+      setError(String(err))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  function handleSwap(a: string, b: string) {
+    setSwapOpen(false)
+    void changeLeague(swapSql, [a, b], [...swaps, { a, b }])
+  }
+
+  function handleReset() {
+    void changeLeague(resetSql, [], [])
+  }
+
+  const byTeam = new Map(summary?.map((r) => [r.team, r]))
+  const selectedTeam = selected ? byTeam.get(selected) : undefined
   const totalMiles = summary?.reduce((sum, r) => sum + r.miles, 0) ?? 0
+  const totalChange = summary?.reduce((sum, r) => sum + r.miles_change, 0) ?? 0
 
   return (
     <main>
@@ -171,7 +62,7 @@ function App() {
         <h1>hoop-miles</h1>
         <p className="tagline">
           How far every NBA team flew in the 2025-26 regular season, calculated with SQL running in your
-          browser.
+          browser. Swap teams between divisions to see how their travel would change.
         </p>
       </header>
 
@@ -180,13 +71,55 @@ function App() {
 
       {summary && (
         <>
+          <div className="toolbar">
+            <button type="button" className="primary" onClick={() => setSwapOpen(true)} disabled={busy}>
+              Swap divisions
+            </button>
+            {swaps.length > 0 && (
+              <>
+                <ul className="swap-list" aria-label="Swaps made">
+                  {swaps.map((s, i) => {
+                    const a = byTeam.get(s.a)!
+                    const b = byTeam.get(s.b)!
+                    return (
+                      <li key={i} className="swap-chip">
+                        <TeamLogo logo={a.logo} logoDark={a.logo_dark} size={20} />
+                        {a.short_name}
+                        <span aria-label="swapped with">⇄</span>
+                        <TeamLogo logo={b.logo} logoDark={b.logo_dark} size={20} />
+                        {b.short_name}
+                      </li>
+                    )
+                  })}
+                </ul>
+                <button type="button" onClick={handleReset} disabled={busy}>
+                  Reset to real season
+                </button>
+              </>
+            )}
+          </div>
+
           <p className="headline">
-            <strong>{fmt(totalMiles)}</strong> miles flown across the league. Click a team to see each flight.
+            <strong>{fmt(totalMiles)}</strong> miles flown across the league
+            {swaps.length > 0 && (
+              <>
+                {' '}
+                (<strong>{fmtChange(totalChange)}</strong> vs the real season)
+              </>
+            )}
+            . Click a team to see each flight.
           </p>
-          <Leaderboard rows={summary} selected={selected} onSelect={setSelected} />
+
+          <Leaderboard rows={summary} selected={selected} showChange={swaps.length > 0} onSelect={setSelected} />
           <SqlPanel title="View the SQL for this table" sql={teamSummarySql} />
           <SqlPanel title="View the tables and views it builds on" sql={schemaSql} />
-          {selectedTeam && <TeamFlights key={selectedTeam.team} team={selectedTeam.team} name={selectedTeam.name} />}
+          <SqlPanel title="View the SQL that swaps two teams" sql={swapSql} />
+
+          {selectedTeam && (
+            <TeamFlights key={selectedTeam.team} team={selectedTeam.team} name={selectedTeam.name} version={version} />
+          )}
+
+          <SwapDialog open={swapOpen} teams={summary} onClose={() => setSwapOpen(false)} onSwap={handleSwap} />
         </>
       )}
 
@@ -198,8 +131,13 @@ function App() {
           Vegas and the international games in Mexico City, Berlin, and London.
         </p>
         <p>
-          Game data: ESPN. Airport locations: OurAirports. Source code on{' '}
-          <a href="https://github.com/jabbott248/hoop-miles">GitHub</a>.
+          A swapped team takes over the other team's place in the real schedule (same dates, opponents, and
+          home/away games), played from its own home arena.
+        </p>
+        <p>
+          Game data and team logos: ESPN. Airport locations: OurAirports. Team names and logos are trademarks
+          of the NBA and its teams; this is an independent fan project, not affiliated with the NBA. Source
+          code on <a href="https://github.com/jabbott248/hoop-miles">GitHub</a>.
         </p>
       </footer>
     </main>
