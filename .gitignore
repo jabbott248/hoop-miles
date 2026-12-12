@@ -25,3 +25,6 @@ dist-ssr
 
 # Local Claude Code settings
 .claude/
+
+# Downloaded source data (rebuilt by scripts/build_data.py)
+.cache/

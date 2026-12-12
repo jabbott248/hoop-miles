@@ -1,0 +1,31 @@
+team,name,conference,division,home_airport
+BOS,Boston Celtics,East,Atlantic,BOS
+BKN,Brooklyn Nets,East,Atlantic,LGA
+NYK,New York Knicks,East,Atlantic,LGA
+PHI,Philadelphia 76ers,East,Atlantic,PHL
+TOR,Toronto Raptors,East,Atlantic,YYZ
+CHI,Chicago Bulls,East,Central,ORD
+CLE,Cleveland Cavaliers,East,Central,CLE
+DET,Detroit Pistons,East,Central,DTW
+IND,Indiana Pacers,East,Central,IND
+MIL,Milwaukee Bucks,East,Central,MKE
+ATL,Atlanta Hawks,East,Southeast,ATL
+CHA,Charlotte Hornets,East,Southeast,CLT
+MIA,Miami Heat,East,Southeast,MIA
+ORL,Orlando Magic,East,Southeast,MCO
+WAS,Washington Wizards,East,Southeast,DCA
+DEN,Denver Nuggets,West,Northwest,DEN
+MIN,Minnesota Timberwolves,West,Northwest,MSP
+OKC,Oklahoma City Thunder,West,Northwest,OKC
+POR,Portland Trail Blazers,West,Northwest,PDX
+UTA,Utah Jazz,West,Northwest,SLC
+GSW,Golden State Warriors,West,Pacific,SFO
+LAC,LA Clippers,West,Pacific,LAX
+LAL,Los Angeles Lakers,West,Pacific,LAX
+PHX,Phoenix Suns,West,Pacific,PHX
+SAC,Sacramento Kings,West,Pacific,SMF
+DAL,Dallas Mavericks,West,Southwest,DFW
+HOU,Houston Rockets,West,Southwest,IAH
+MEM,Memphis Grizzlies,West,Southwest,MEM
+NOP,New Orleans Pelicans,West,Southwest,MSY
+SAS,San Antonio Spurs,West,Southwest,SAT
