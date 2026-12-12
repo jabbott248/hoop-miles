@@ -34,7 +34,7 @@ export function getDb(): Promise<duckdb.AsyncDuckDB> {
 
     await Promise.all(
       DATA_FILES.map(async (name) => {
-        const res = await fetch(`${import.meta.env.BASE_URL}data/${name}`)
+        const res = await fetch(`${import.meta.env.BASE_URL}data/${name}?v=${__BUILD_ID__}`)
         if (!res.ok) throw new Error(`Could not load ${name} (${res.status})`)
         await db.registerFileText(name, await res.text())
       }),
