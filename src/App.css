@@ -325,3 +325,100 @@ button {
   justify-content: flex-end;
   gap: 10px;
 }
+
+/* Flight map */
+.map-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 24px 0 8px;
+}
+
+.map-heading h2 {
+  margin: 0;
+}
+
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #2563eb;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+@media (prefers-color-scheme: dark) {
+  .link-button {
+    color: #60a5fa;
+  }
+}
+
+.flight-map {
+  margin: 0 0 28px;
+}
+
+.flight-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: color-mix(in srgb, currentColor 3%, transparent);
+}
+
+.flight-map .land {
+  fill: color-mix(in srgb, currentColor 9%, transparent);
+  stroke: color-mix(in srgb, currentColor 22%, transparent);
+  stroke-width: 0.6;
+}
+
+.flight-map .state-borders {
+  fill: none;
+  stroke: color-mix(in srgb, currentColor 14%, transparent);
+  stroke-width: 0.5;
+}
+
+.flight-map .route {
+  fill: none;
+  stroke: #3b82f6;
+  stroke-linecap: round;
+}
+
+.flight-map.single-team .route {
+  stroke: #f97316;
+  stroke-opacity: 0.85;
+}
+
+.flight-map .route:hover {
+  stroke-opacity: 1;
+  stroke: #1d4ed8;
+}
+
+.flight-map.single-team .route:hover {
+  stroke: #c2410c;
+}
+
+.flight-map .airport {
+  fill: currentColor;
+  fill-opacity: 0.85;
+  stroke: color-mix(in srgb, currentColor 30%, transparent);
+}
+
+.flight-map .airport.home {
+  fill: #f97316;
+  fill-opacity: 1;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.flight-map .airport-label {
+  fill: currentColor;
+  font-size: 10px;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.flight-map figcaption {
+  margin-top: 6px;
+  font-size: 0.88rem;
+  opacity: 0.75;
+}

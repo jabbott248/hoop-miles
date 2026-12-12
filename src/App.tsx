@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { FlightMap } from './components/FlightMap'
 import { Leaderboard } from './components/Leaderboard'
 import { SqlPanel } from './components/SqlPanel'
 import { SwapDialog } from './components/SwapDialog'
@@ -107,8 +108,18 @@ function App() {
                 (<strong>{fmtChange(totalChange)}</strong> vs the real season)
               </>
             )}
-            . Click a team to see each flight.
+            . Click a team to see its flights.
           </p>
+
+          <div className="map-heading">
+            <h2>{selectedTeam ? `${selectedTeam.name} flights` : 'Every flight in the league'}</h2>
+            {selectedTeam && (
+              <button type="button" className="link-button" onClick={() => setSelected(null)}>
+                Show all teams
+              </button>
+            )}
+          </div>
+          <FlightMap team={selectedTeam?.team ?? null} teamName={selectedTeam?.name} version={version} />
 
           <Leaderboard rows={summary} selected={selected} showChange={swaps.length > 0} onSelect={setSelected} />
           <SqlPanel title="View the SQL for this table" sql={teamSummarySql} />
