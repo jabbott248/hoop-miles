@@ -6,7 +6,7 @@ import { SwapDialog } from './components/SwapDialog'
 import { TeamFlights } from './components/TeamFlights'
 import { TeamLogo } from './components/TeamLogo'
 import { query } from './db'
-import { fmt, fmtChange } from './format'
+import { fmt, fmtChange, fmtPctChange } from './format'
 import resetSql from './sql/reset.sql?raw'
 import schemaSql from './sql/schema.sql?raw'
 import swapSql from './sql/swap.sql?raw'
@@ -105,7 +105,8 @@ function App() {
             {swaps.length > 0 && (
               <>
                 {' '}
-                (<strong>{fmtChange(totalChange)}</strong> vs the real season)
+                (<strong>{fmtChange(totalChange)}</strong> miles,{' '}
+                <strong>{fmtPctChange(totalChange, totalMiles - totalChange)}</strong> vs the real season)
               </>
             )}
             . Click a team to see its flights.
