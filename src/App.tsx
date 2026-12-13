@@ -144,7 +144,13 @@ function App() {
         </p>
         <p>
           A swapped team takes over the other team's place in the real schedule (same dates, opponents, and
-          home/away games), played from its own home arena.
+          home/away games), played from its own home arena. Games at neutral sites stay where they were played.
+        </p>
+        <p>
+          <strong>Europe trip:</strong> the Orlando Magic and Memphis Grizzlies played each other in Berlin
+          (Jan 15) and London (Jan 18). The trip adds about 8,400 miles to each team's season, which is most of
+          why they rank first and second. In a mock season, whichever team takes over the Magic's or Grizzlies'
+          place in the schedule makes the trip instead.
         </p>
         <p>
           Game data and team logos: ESPN. Airport locations: OurAirports. Team names and logos are trademarks
